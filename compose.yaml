@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: ticketflow-db
+    environment:
+      POSTGRES_DB: ticketflow
+      POSTGRES_USER: ticketflow
+      POSTGRES_PASSWORD: ticketflow_dev
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - ticketflow_data:/var/lib/postgresql/data
+
+volumes:
+  ticketflow_data:
+    external: true
